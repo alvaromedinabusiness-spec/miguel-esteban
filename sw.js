@@ -1,4 +1,4 @@
-// Versión cd17d8bd4f. Guarda el juego en el ordenador para que funcione sin internet.
+// Versión b3936860bc. Guarda el juego en el ordenador para que funcione sin internet.
 const C='miguelesteban',L='archivos.json';
 const lista=async()=>(await fetch(L,{cache:'no-store'})).json();
 self.addEventListener('install',e=>e.waitUntil((async()=>{
