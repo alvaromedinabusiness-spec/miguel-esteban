@@ -3,8 +3,8 @@
 const en=()=>window.IDIOMA?.l=='en',sola=()=>matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
 navigator.serviceWorker.register('sw.js').catch(()=>{});
 let pide=null;const b=document.createElement('button');b.type='button';b.hidden=true;
-b.style.cssText='position:fixed;right:22px;top:20px;z-index:7;font:800 17px system-ui,sans-serif;color:#14100d;background:#f58a1f;border:0;border-radius:14px;padding:13px 20px;cursor:pointer';
-const pon=()=>{const m=document.getElementById('mn');b.hidden=!pide||!m||m.hidden||!!document.querySelector('#cg.ini,#es:not(.no)');b.textContent=en()?'Install on this device':'Instalar en este equipo'};
+b.style.cssText='position:fixed;right:22px;top:20px;z-index:99;font:800 17px system-ui,sans-serif;color:#14100d;background:#f58a1f;border:0;border-radius:14px;padding:13px 20px;cursor:pointer';
+const pon=()=>{const m=[...document.querySelectorAll('nav')].some(n=>n.getClientRects().length);b.hidden=!pide||!m||!window.MODO?.inicio?.()||!!document.querySelector('#cg.ini');b.textContent=en()?'Install on this device':'Instalar en este equipo'};
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();pide=e;pon()});
 b.onclick=async()=>{const p=pide;pide=null;pon();p.prompt();await p.userChoice};
 addEventListener('appinstalled',()=>{pide=null;pon();todo()});
